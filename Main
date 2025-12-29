@@ -1,0 +1,61 @@
+import java.util.Scanner;
+
+public class Main {
+    public static int leonardo(int n) {
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+
+        int a = 1;
+        int b = 1;
+        int c = 0;
+
+        for (int i = 2; i <= n; i++) {
+            c = a + b + 1;
+            a = b;
+            b = c;
+        }
+        return c;
+    }
+
+    public static int count(int a, int b) {
+        int count = 0;
+        int n = 0;
+        int leoNum;
+
+        while (true) {
+            leoNum = leonardo(n);
+
+            if (leoNum > b) {
+                break;
+            }
+
+            if (leoNum >= a) {
+                count++;
+            }
+
+            n++;
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Введите начало диапазона a: ");
+        int a = scanner.nextInt();
+
+        System.out.print("Введите конец диапазона b: ");
+        int b = scanner.nextInt();
+
+        if (a > b) {
+            System.out.println("Ошибка: a <= b");
+            return;
+        }
+
+        int count = count(a, b);
+        System.out.println("Количество чисел Леонардо в диапазоне [" + a + ", " + b + "]: " + count);
+        scanner.close();
+    }
+}
